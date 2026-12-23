@@ -1,0 +1,9 @@
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>DailyClaim</string>
+<key>CFBundleIdentifier</key><string>io.github.ajinggo.DailyClaim</string>
+<key>CFBundleName</key><string>DailyClaim</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+</dict></plist>
