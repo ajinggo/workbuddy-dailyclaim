@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="494" viewBox="0 0 1200 494">
+<defs>
+<linearGradient id="sky" x2="1" y2=".5"><stop stop-color="#f1f8ff"/><stop offset=".53" stop-color="#d9ecff"/><stop offset="1" stop-color="#9fb9ff"/></linearGradient>
+<linearGradient id="wave" x2=".8" y2=".4"><stop stop-color="#99edff"/><stop offset="1" stop-color="#577fff"/></linearGradient>
+<linearGradient id="tile" x2=".25" y2="1"><stop stop-color="#46caff"/><stop offset="1" stop-color="#154ae9"/></linearGradient>
+<filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="15" stdDeviation="19" flood-color="#14357d" flood-opacity=".24"/></filter>
+<clipPath id="mask"><rect width="1200" height="494" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#mask)" font-family="-apple-system,BlinkMacSystemFont,Arial,'PingFang SC',sans-serif" fill="#11294c">
+<rect width="1200" height="494" fill="url(#sky)"/>
+<path d="M130 525C846 468 736 64 1260 -40V520" fill="url(#wave)" opacity=".49"/>
+<path d="M290 532C800 498 862 166 1210 106V500" fill="url(#wave)" opacity=".78"/>
+<path d="M520 511Q850 495 1210 231V510" fill="#395ae7" opacity=".42"/>
+<g transform="translate(78 78)" filter="url(#shadow)">
+<rect width="106" height="106" rx="25" fill="url(#tile)"/>
+<circle cx="53" cy="53" r="36" stroke="white" stroke-width="7" fill="none"/>
+<path d="M31 53H53V30" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="84" cy="82" r="20" fill="#0bccac" stroke="white" stroke-width="4"/>
+<path d="m75 82 6 6 12-13" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="76" y="282" font-size="87" font-weight="700" letter-spacing="-4">DailyClaim</text>
+<text x="80" y="348" font-size="32" font-weight="500">每天 9 点，帮你领 WorkBuddy 积分</text>
+<text x="81" y="410" fill="#315587" font-size="21" letter-spacing="1">macOS 13+　 /　 Swift　 /　 MIT</text>
+<g transform="translate(662 58)" text-anchor="middle" fill="#23252a" font-size="17">
+<rect width="472" height="378" rx="18" fill="#f7f8fa" stroke="white" filter="url(#shadow)"/>
+<circle cx="24" cy="23" r="7" fill="#ff6059"/><circle cx="47" cy="23" r="7" fill="#ffbe2f"/><circle cx="70" cy="23" r="7" fill="#2bc840"/>
+<text x="236" y="29" font-size="16" font-weight="600">DailyClaim · WorkBuddy</text>
+<text x="236" y="90" font-size="29" font-weight="700">Buddy 加油站</text>
+<text x="236" y="124" fill="#626876">每日 09:00　·　100 积分　·　关闭窗口后继续运行</text>
+<text x="236" y="159" fill="#087e8d" font-weight="600">等待检测</text>
+<g fill="#fff" stroke="#d8dbe2"><rect x="61" y="181" width="350" height="32" rx="8"/><rect x="61" y="225" width="350" height="32" rx="8"/><rect x="61" y="269" width="350" height="32" rx="8"/><rect x="61" y="313" width="350" height="32" rx="8"/></g>
+<text x="236" y="203">授权辅助功能</text><text x="236" y="247">仅检测卡片，不点击</text><text x="236" y="291">开启每日 09:00 领取及登录自启</text><text x="236" y="335">暂停并取消自启</text>
+</g></g></svg>
