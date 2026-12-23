@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="60" viewBox="0 0 316 60">
+<rect x="1" y="1" width="314" height="58" rx="17" fill="#1456d8" stroke="#548bff"/>
+<path d="M34 16v18m-8-8 8 8 8-8M22 36v6h24v-6" stroke="#fff" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="63" y="37" fill="white" font-size="19" font-weight="600" font-family="-apple-system,Arial,sans-serif">Download for Mac</text>
+<path d="M236 17v26" stroke="#fff" opacity=".45"/>
+<text x="250" y="36" font-family="Arial,sans-serif" font-size="16" fill="white">v1.0.1</text>
+</svg>

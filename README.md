@@ -1,27 +1,31 @@
-<p align="center">
-  <img src="./dailyclaim.svg" width="100%" alt="DailyClaim 界面示意图。每天 09:00 检查 WorkBuddy 加油站，可先检测卡片再开启自动领取。">
-</p>
+# DailyClaim · WorkBuddy 每日积分助手
 
-<p align="center">
-  <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg"><strong>↓ 下载 macOS 安装包</strong></a>　 ·　 <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1">版本说明</a>　 ·　 <a href="./README.en.md">English</a>
-</p>
+<img src="./dailyclaim.svg" width="100%" alt="DailyClaim · macOS UI preview / 界面示意图">
 
-# DailyClaim
+<p align="center"><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg"><img src="./download.svg" width="272" alt="Download DailyClaim v1.0.1 for Mac · 下载 macOS 安装包"></a></p>
 
-每天早上 **09:00**，DailyClaim 会在你的 Mac 上打开 WorkBuddy，找到「Buddy加油站」后尝试领取 **100 积分**。早上没开电脑？当天登录后，它还会再检查。
+<p align="center">macOS 13+ · Apple Silicon &amp; Intel · 1.11 MB · MIT<br><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1">版本说明</a> · <a href="./README.en.md">English</a> · <a href="https://github.com/ajinggo/workbuddy-dailyclaim/issues/new">反馈问题</a></p>
 
-适用于 macOS 13 及以上的 Apple Silicon 和 Intel Mac。上图为界面示意，实际外观随系统变化。
+WorkBuddy 左下角的卡片一直在轮播。想领 **100 积分**，还得等「Buddy加油站」转回来。
+
+DailyClaim 每天早上 **9 点**帮你等这张卡。识别到对应的「立即领取」按钮后，它会尝试点击。9 点还没开电脑，当天登录后也能补查。
+
+| 你可能关心的事 | DailyClaim 怎么做 |
+| :--- | :--- |
+| 会点到「去邀请」吗？ | 同时核对卡片标题、积分数和按钮文字。找不到唯一匹配就跳过。 |
+| 想先试试，不想自动点 | 选「仅检测卡片，不点击」，看它能否认出你的卡片。 |
+| 需要交出账号吗？ | 沿用 WorkBuddy 的登录状态。在本机运行，无需提供密码或录屏。 |
 
 > [!IMPORTANT]
 > v1.0.1 安装包未经 Apple 开发者证书签名或公证，系统可能拦截。可审阅[源码](./Sources/main.swift)后自行构建。卡片文案测试已通过，实际自动到账尚未验证。
 
-## 第一次使用
+## 三步开始使用
 
 1. **安装并登录**　[下载 DailyClaim](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg)，双击安装。确认 WorkBuddy 位于「应用程序」内，已登录并展开左侧栏。如果装过 DailyClaim2，先暂停旧版、取消自启并退出。
 2. **先试一次**　打开 DailyClaim，点「授权辅助功能」，在「系统设置 → 隐私与安全性 → 辅助功能」中允许 DailyClaim。等积分卡片出现后，点「仅检测卡片，不点击」。这一步不会领取积分。
 3. **开启自动领取**　确认识别成功后，点「开启每日 09:00 领取及登录自启」。关闭窗口后程序继续运行，点菜单栏的「领分」可查看状态或暂停。
 
-## 每天早上会发生什么？
+## 领取时间和重试次数
 
 | 时间 | DailyClaim 的操作 |
 | :-- | :-- |
@@ -59,6 +63,10 @@ DailyClaim 通过 macOS 辅助功能读取 WorkBuddy 界面并操作按钮。它
 选择「暂停并取消自启」后退出。要卸载，请将 DailyClaim 移至废纸篓，并在系统设置中撤销辅助功能权限。
 
 </details>
+
+## 帮忙验证一次
+
+如果你试过 v1.0.1，欢迎在 [Issues](https://github.com/ajinggo/workbuddy-dailyclaim/issues/new) 留下 macOS 和 WorkBuddy 版本、检测结果，以及积分明细里是否有新增记录。请隐去账号、头像和聊天内容。
 
 ## 从源码构建
 

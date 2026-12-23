@@ -1,8 +1,14 @@
-# DailyClaim for macOS
+# DailyClaim for Mac
 
-[Download v1.0.1](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg) · [Release notes](https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1) · [简体中文](./README.md)
+<img src="./dailyclaim.svg" width="100%" alt="DailyClaim · macOS UI preview / 界面示意图">
 
-At **9 AM local time**, DailyClaim opens WorkBuddy on your Mac and looks for the daily **100-point** offer. If your Mac is asleep, it can check later that day after you wake it. Supports macOS 13 or later on Intel and Apple Silicon.
+<p align="center"><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg"><img src="./download.svg" width="272" alt="Download DailyClaim v1.0.1 for Mac · 下载 macOS 安装包"></a></p>
+
+<p align="center">macOS 13+ · Apple Silicon &amp; Intel · 1.11 MB · MIT<br><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1">Release notes</a> · <a href="./README.md">简体中文</a> · <a href="https://github.com/ajinggo/workbuddy-dailyclaim/issues/new">Report an issue</a></p>
+
+The **100-point** card rotates out of view while you work. DailyClaim watches for it at **9 AM local time** and tries to claim it for you. If your Mac is asleep, it can check later that day.
+
+**Try it without clicking.** Use the detection button to see whether DailyClaim recognizes the offer. It works locally through macOS Accessibility, with no separate login or screen recording.
 
 > [!IMPORTANT]
 > The package lacks an Apple Developer ID signature and notarization. macOS may block it. You can review the source and build locally. Text matching has been tested. Successful automatic crediting has yet to be verified.
