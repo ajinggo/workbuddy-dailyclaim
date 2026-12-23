@@ -1,6 +1,6 @@
 # DailyClaim for macOS
 
-[Download v1.0.0](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.0/DailyClaim-1.0.0.pkg) · [Release notes](https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.0) · [简体中文](./README.md)
+[Download v1.0.1](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg) · [Release notes](https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1) · [简体中文](./README.md)
 
 At **9 AM local time**, DailyClaim opens WorkBuddy on your Mac and looks for the daily **100-point** offer. If your Mac is asleep, it can check later that day after you wake it. Supports macOS 13 or later on Intel and Apple Silicon.
 
@@ -34,6 +34,6 @@ bash build.sh
 open build/DailyClaim.app
 ```
 
-The [build script](./build.sh) builds both architectures, applies an ad hoc signature, runs text matching tests and produces `build/DailyClaim-1.0.0.pkg`. Tests do not claim points.
+The [build script](./build.sh) builds both architectures, applies an ad hoc signature, runs text matching tests and produces `build/DailyClaim-1.0.1.pkg`. Tests do not claim points.
 
 [MIT](./LICENSE) · Independent project unaffiliated with WorkBuddy. Check that your account's offer permits automation before enabling it.

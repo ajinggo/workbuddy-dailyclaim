@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.0/DailyClaim-1.0.0.pkg"><strong>↓ 下载 macOS 安装包</strong></a>　 ·　 <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.0">版本说明</a>　 ·　 <a href="./README.en.md">English</a>
+  <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg"><strong>↓ 下载 macOS 安装包</strong></a>　 ·　 <a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1">版本说明</a>　 ·　 <a href="./README.en.md">English</a>
 </p>
 
 # DailyClaim
@@ -13,11 +13,11 @@
 适用于 macOS 13 及以上的 Apple Silicon 和 Intel Mac。上图为界面示意，实际外观随系统变化。
 
 > [!IMPORTANT]
-> v1.0.0 安装包未经 Apple 开发者证书签名或公证，系统可能拦截。可审阅[源码](./Sources/main.swift)后自行构建。卡片文案测试已通过，实际自动到账尚未验证。
+> v1.0.1 安装包未经 Apple 开发者证书签名或公证，系统可能拦截。可审阅[源码](./Sources/main.swift)后自行构建。卡片文案测试已通过，实际自动到账尚未验证。
 
 ## 第一次使用
 
-1. **安装并登录**　[下载 DailyClaim](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.0/DailyClaim-1.0.0.pkg)，双击安装。确认 WorkBuddy 位于「应用程序」内，已登录并展开左侧栏。如果装过 DailyClaim2，先暂停旧版、取消自启并退出。
+1. **安装并登录**　[下载 DailyClaim](https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg)，双击安装。确认 WorkBuddy 位于「应用程序」内，已登录并展开左侧栏。如果装过 DailyClaim2，先暂停旧版、取消自启并退出。
 2. **先试一次**　打开 DailyClaim，点「授权辅助功能」，在「系统设置 → 隐私与安全性 → 辅助功能」中允许 DailyClaim。等积分卡片出现后，点「仅检测卡片，不点击」。这一步不会领取积分。
 3. **开启自动领取**　确认识别成功后，点「开启每日 09:00 领取及登录自启」。关闭窗口后程序继续运行，点菜单栏的「领分」可查看状态或暂停。
 
@@ -69,6 +69,6 @@ bash build.sh
 open build/DailyClaim.app
 ```
 
-[构建脚本](./build.sh)会编译两种架构、执行本地签名和文案测试，生成 `build/DailyClaim-1.0.0.pkg`。测试无需登录，不会实际领取。
+[构建脚本](./build.sh)会编译两种架构、执行本地签名和文案测试，生成 `build/DailyClaim-1.0.1.pkg`。测试无需登录，不会实际领取。
 
 [MIT 许可证](./LICENSE) · 独立开源项目，与 WorkBuddy 官方无关联。使用前请确认账户适用的活动规则允许自动操作。
