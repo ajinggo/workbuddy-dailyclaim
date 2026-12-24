@@ -6,6 +6,10 @@ func eligible(_ s: String) -> Bool {
   return t.contains("Buddy加油站") && t.contains("每日可领100积分") && t.contains("立即领取")
     && !["邀请", "购买", "付费", "已领取", "充值", "兑换", "订阅", "消耗"].contains(where: t.contains)
 }
+func due(hour: Int, tries: Int, elapsed: Double, resumed: Bool, pressed: Bool) -> Bool {
+  guard hour >= 9 && !pressed else { return false }
+  return tries == 0 || elapsed >= ((tries < 3 || resumed) ? 300 : 3600)
+}
 if CommandLine.arguments.contains("--test") {
   let card = "Buddy加油站 每日可领 100 积分，有效期为领取之日起1个月 立即领取"
   precondition(eligible(card))
@@ -13,6 +17,13 @@ if CommandLine.arguments.contains("--test") {
     precondition(!eligible(card.replacingOccurrences(of: word, with: "1100")))
   }
   precondition(!eligible(card + "已领取") && !eligible("邀好友赚积分 去邀请"))
+  precondition(!due(hour: 8, tries: 0, elapsed: 9999, resumed: true, pressed: false))
+  precondition(due(hour: 12, tries: 0, elapsed: 0, resumed: false, pressed: false))
+  precondition(due(hour: 9, tries: 1, elapsed: 300, resumed: false, pressed: false))
+  precondition(!due(hour: 9, tries: 3, elapsed: 301, resumed: false, pressed: false))
+  precondition(due(hour: 10, tries: 3, elapsed: 3600, resumed: false, pressed: false))
+  precondition(due(hour: 23, tries: 8, elapsed: 350, resumed: true, pressed: false))
+  precondition(!due(hour: 23, tries: 8, elapsed: 6000, resumed: true, pressed: true))
   print("OK")
   exit(0)
 }
@@ -70,7 +81,7 @@ let app = NSApplication.shared
 let prefs = UserDefaults.standard
 class Controller: NSObject, NSApplicationDelegate {
   let panel = NSWindow(
-    contentRect: NSRect(x: 0, y: 0, width: 410, height: 320),
+    contentRect: NSRect(x: 0, y: 0, width: 460, height: 382),
     styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: false)
   let info = NSTextField(labelWithString: "")
   @objc func showPanel() {
@@ -91,7 +102,36 @@ class Controller: NSObject, NSApplicationDelegate {
     let i = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
     i.target = self
   }
+  var resumed = false
+  var started = Date()
+  @objc func wake(_ note: Notification) {
+    if note.name == NSWorkspace.didLaunchApplicationNotification {
+      guard
+        (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?
+          .bundleIdentifier == "com.tencent.workbuddy.mac", remaining == 0
+      else { return }
+    }
+    resumed = true
+  }
+  @objc func claimNow() {
+    guard remaining == 0 else {
+      msg("正在检查，请等待当前轮次结束")
+      return
+    }
+    if let old = prefs.object(forKey: "pressed") as? Date, Calendar.current.isDateInToday(old) {
+      msg("今天已尝试点击，请查看积分明细")
+      return
+    }
+    begin(false)
+  }
   func start() {
+    let nc = NSWorkspace.shared.notificationCenter
+    for name in [
+      NSWorkspace.didWakeNotification, NSWorkspace.sessionDidBecomeActiveNotification,
+      NSWorkspace.didLaunchApplicationNotification,
+    ] {
+      nc.addObserver(self, selector: #selector(wake(_:)), name: name, object: nil)
+    }
     item.button?.title = "领分"
     item.menu = menu
     menu.addItem(status)
@@ -110,7 +150,8 @@ class Controller: NSObject, NSApplicationDelegate {
     stack.spacing = 12
     for (name, action) in [
       ("授权辅助功能", #selector(permission)), ("仅检测卡片，不点击", #selector(check)),
-      ("开启每日 09:00 领取及登录自启", #selector(enable)), ("暂停并取消自启", #selector(disable)),
+      ("立即补领 100 积分", #selector(claimNow)), ("开启每日 09:00 领取及登录自启", #selector(enable)),
+      ("暂停并取消自启", #selector(disable)),
     ] {
       let button = NSButton(title: name, target: self, action: action)
       button.widthAnchor.constraint(equalToConstant: 300).isActive = true
@@ -121,6 +162,7 @@ class Controller: NSObject, NSApplicationDelegate {
     stack.centerXAnchor.constraint(equalTo: panel.contentView!.centerXAnchor).isActive = true
     stack.centerYAnchor.constraint(equalTo: panel.contentView!.centerYAnchor).isActive = true
     if !prefs.bool(forKey: "on") { showPanel() }
+    add("立即补领 100 积分", #selector(claimNow))
     add("打开设置", #selector(showPanel))
     add("授权辅助功能", #selector(permission))
     add("仅检测卡片", #selector(check))
@@ -161,12 +203,22 @@ class Controller: NSObject, NSApplicationDelegate {
       msg("请授权辅助功能")
       return
     }
+    started = Date()
     dry = test
     remaining = 35
     root = nil
     msg("正在等待积分卡片")
+    let config = NSWorkspace.OpenConfiguration()
+    config.activates = test || !prefs.bool(forKey: "on") || prefs.integer(forKey: "tries") <= 1
+    if !config.activates
+      && !NSRunningApplication.runningApplications(
+        withBundleIdentifier: "com.tencent.workbuddy.mac"
+      ).isEmpty
+    {
+      return
+    }
     NSWorkspace.shared.openApplication(
-      at: URL(fileURLWithPath: "/Applications/WorkBuddy.app"), configuration: .init()
+      at: URL(fileURLWithPath: "/Applications/WorkBuddy.app"), configuration: config
     ) { _, _ in }
   }
   func tick() {
@@ -181,17 +233,35 @@ class Controller: NSObject, NSApplicationDelegate {
         prefs.set(day, forKey: "day")
         prefs.set(0, forKey: "tries")
       }
-      guard prefs.integer(forKey: "tries") < 3,
-        date.timeIntervalSince1970 - prefs.double(forKey: "last") >= 300
+      let tries = prefs.integer(forKey: "tries")
+      guard
+        due(
+          hour: cal.component(.hour, from: date), tries: tries,
+          elapsed: date.timeIntervalSince1970 - prefs.double(forKey: "last"), resumed: resumed,
+          pressed: false)
       else { return }
+      if tries >= 3
+        && NSRunningApplication.runningApplications(
+          withBundleIdentifier: "com.tencent.workbuddy.mac"
+        ).isEmpty
+      {
+        if status.title != "等待 WorkBuddy 打开，或点立即补领" { msg("等待 WorkBuddy 打开，或点立即补领") }
+        return
+      }
+      resumed = false
       prefs.set(date.timeIntervalSince1970, forKey: "last")
       prefs.set(prefs.integer(forKey: "tries") + 1, forKey: "tries")
       begin(false)
       return
     }
+    if !cal.isDate(started, inSameDayAs: date) {
+      remaining = 0
+      msg("已跨天，等待下一轮")
+      return
+    }
     remaining -= 1
     if remaining == 0 {
-      msg("未识别到目标卡片，未点击")
+      msg(dry || !prefs.bool(forKey: "on") ? "未找到卡片，未点击" : "未找到卡片，稍后补查，也可立即补领")
       return
     }
     guard
@@ -215,6 +285,8 @@ class Controller: NSObject, NSApplicationDelegate {
       msg("卡片已变化，未点击")
       return
     }
+    guard cal.isDate(started, inSameDayAs: Date()), prefs.object(forKey: "pressed") as? Date != day
+    else { return }
     prefs.set(day, forKey: "pressed")
     msg(
       AXUIElementPerformAction(b, "AXPress" as CFString) == .success ? "已请求领取，到账待核实" : "点击失败，请手动核实")
