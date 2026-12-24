@@ -2,9 +2,9 @@
 
 <img src="./dailyclaim.svg" width="100%" alt="DailyClaim · macOS UI preview / 界面示意图">
 
-<p align="center"><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.0.1/DailyClaim-1.0.1.pkg"><img src="./download.svg" width="272" alt="Download DailyClaim v1.0.1 for Mac · 下载 macOS 安装包"></a></p>
+<p align="center"><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/download/v1.1.0/DailyClaim-1.1.0.pkg"><img src="./download.svg" width="272" alt="Download DailyClaim v1.1.0 for Mac · 下载 macOS 安装包"></a></p>
 
-<p align="center">macOS 13+ · Apple Silicon &amp; Intel · 1.11 MB · MIT<br><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.0.1">Release notes</a> · <a href="./README.md">简体中文</a> · <a href="https://github.com/ajinggo/workbuddy-dailyclaim/issues/new">Report an issue</a></p>
+<p align="center">macOS 13+ · Apple Silicon &amp; Intel · 1.12 MB · MIT<br><a href="https://github.com/ajinggo/workbuddy-dailyclaim/releases/tag/v1.1.0">Release notes</a> · <a href="./README.md">简体中文</a> · <a href="https://github.com/ajinggo/workbuddy-dailyclaim/issues/new">Report an issue</a></p>
 
 The **100-point** card rotates out of view while you work. DailyClaim watches for it at **9 AM local time** and tries to claim it for you. If your Mac is asleep, it can check later that day.
 
@@ -23,7 +23,7 @@ The **100-point** card rotates out of view while you work. DailyClaim watches fo
 
 The app looks for the Chinese labels **Buddy加油站**, **每日可领100积分** and a single **立即领取** button on the same card. It checks the button again before pressing it. It may bring WorkBuddy to the front.
 
-Each scan takes up to about 70 seconds. Up to three automatic scans can start per day, at least five minutes apart. The app attempts at most one automatic click per local user per day, even if the click fails. Check your points history to confirm credit. A locked screen, hidden sidebar, connection loss or changes to the interface may prevent a claim.
+Each scan takes up to about 70 seconds. The first three scans start at least five minutes apart. After that, DailyClaim checks hourly while WorkBuddy runs. Waking your Mac or relaunching WorkBuddy can trigger an earlier check after a five-minute minimum interval. Click **立即补领 100 积分** to check now, even before 9 AM. Manual and automatic checks share a limit of one click attempt per local user per day, even if the click fails. Check your points history to confirm credit. A locked screen, hidden sidebar, connection loss or changes to the interface may prevent a claim.
 
 ## Privacy and removal
 
@@ -40,6 +40,6 @@ bash build.sh
 open build/DailyClaim.app
 ```
 
-The [build script](./build.sh) builds both architectures, applies an ad hoc signature, runs text matching tests and produces `build/DailyClaim-1.0.1.pkg`. Tests do not claim points.
+The [build script](./build.sh) builds both architectures, applies an ad hoc signature, runs text matching and scheduling tests and produces `build/DailyClaim-1.1.0.pkg`. Tests do not claim points.
 
 [MIT](./LICENSE) · Independent project unaffiliated with WorkBuddy. Check that your account's offer permits automation before enabling it.

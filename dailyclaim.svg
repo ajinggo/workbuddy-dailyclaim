@@ -20,13 +20,13 @@
 <text x="76" y="282" font-size="87" font-weight="700" letter-spacing="-4">DailyClaim</text>
 <text x="80" y="348" font-size="32" font-weight="500">每天 9 点，帮你领 WorkBuddy 积分</text>
 <text x="81" y="410" fill="#315587" font-size="21" letter-spacing="1">macOS 13+　 /　 Swift　 /　 MIT</text>
-<g transform="translate(662 58)" text-anchor="middle" fill="#23252a" font-size="17">
-<rect width="472" height="378" rx="18" fill="#f7f8fa" stroke="white" filter="url(#shadow)"/>
+<g transform="translate(662 36)" text-anchor="middle" fill="#23252a" font-size="17">
+<rect width="472" height="422" rx="18" fill="#f7f8fa" stroke="white" filter="url(#shadow)"/>
 <circle cx="24" cy="23" r="7" fill="#ff6059"/><circle cx="47" cy="23" r="7" fill="#ffbe2f"/><circle cx="70" cy="23" r="7" fill="#2bc840"/>
 <text x="236" y="29" font-size="16" font-weight="600">DailyClaim · WorkBuddy</text>
 <text x="236" y="90" font-size="29" font-weight="700">Buddy 加油站</text>
 <text x="236" y="124" fill="#626876">每日 09:00　·　100 积分　·　关闭窗口后继续运行</text>
 <text x="236" y="159" fill="#087e8d" font-weight="600">等待检测</text>
-<g fill="#fff" stroke="#d8dbe2"><rect x="61" y="181" width="350" height="32" rx="8"/><rect x="61" y="225" width="350" height="32" rx="8"/><rect x="61" y="269" width="350" height="32" rx="8"/><rect x="61" y="313" width="350" height="32" rx="8"/></g>
-<text x="236" y="203">授权辅助功能</text><text x="236" y="247">仅检测卡片，不点击</text><text x="236" y="291">开启每日 09:00 领取及登录自启</text><text x="236" y="335">暂停并取消自启</text>
+<g fill="#fff" stroke="#d8dbe2"><rect x="61" y="181" width="350" height="32" rx="8"/><rect x="61" y="225" width="350" height="32" rx="8"/><rect x="61" y="269" width="350" height="32" rx="8"/><rect x="61" y="313" width="350" height="32" rx="8"/><rect x="61" y="357" width="350" height="32" rx="8"/></g>
+<text x="236" y="203">授权辅助功能</text><text x="236" y="247">仅检测卡片，不点击</text><text x="236" y="291">立即补领 100 积分</text><text x="236" y="335">开启每日 09:00 领取及登录自启</text><text x="236" y="379">暂停并取消自启</text>
 </g></g></svg>

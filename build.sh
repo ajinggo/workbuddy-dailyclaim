@@ -16,4 +16,4 @@ lipo -create "$out/arm64" "$out/x86_64" -output "$bin"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 "$bin" --test
-pkgbuild --component "$app" --install-location /Applications --identifier io.github.ajinggo.DailyClaim.pkg --version 1.0.1 "$out/DailyClaim-1.0.1.pkg"
+pkgbuild --component "$app" --install-location /Applications --identifier io.github.ajinggo.DailyClaim.pkg --version 1.1.0 "$out/DailyClaim-1.1.0.pkg"
